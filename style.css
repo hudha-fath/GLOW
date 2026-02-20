@@ -1,0 +1,181 @@
+:root {
+    --bg-color: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-blue: #38bdf8;
+    --accent-purple: #818cf8;
+    --accent-glow: rgba(56, 189, 248, 0.4);
+    --btn-hover: rgba(255, 255, 255, 0.1);
+    --btn-active: rgba(255, 255, 255, 0.2);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+/* Dynamic Background Blobs */
+.background-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    filter: blur(80px);
+}
+.blob {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: move 20s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+}
+.blob-1 {
+    background: var(--accent-blue);
+    top: -50px;
+    left: -50px;
+}
+.blob-2 {
+    background: var(--accent-purple);
+    bottom: -50px;
+    right: -50px;
+    animation-delay: -5s;
+}
+.blob-3 {
+    background: #4ade80;
+    top: 40%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    animation-delay: -10s;
+}
+@keyframes move {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(100px, 100px) scale(1.2); }
+}
+/* Calculator Container */
+.calculator-container {
+    perspective: 1000px;
+    animation: fadeIn 1s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.calculator {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    padding: 24px;
+    width: 340px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+.calculator:hover {
+    transform: translateY(-5px);
+}
+/* Display */
+.display {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    text-align: right;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.previous-operand {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    min-height: 1.5rem;
+    margin-bottom: 4px;
+    word-break: break-all;
+}
+.current-operand {
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    font-weight: 600;
+    word-break: break-all;
+    transition: transform 0.2s ease;
+}
+/* Buttons Grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+.btn {
+    border: none;
+    outline: none;
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    height: 64px;
+    border-radius: 18px;
+    font-size: 1.25rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--glass-border);
+}
+.btn:hover {
+    background: var(--btn-hover);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.btn:active {
+    transform: scale(0.95);
+    background: var(--btn-active);
+}
+.btn-operator {
+    color: var(--accent-blue);
+    font-weight: 600;
+    background: rgba(56, 189, 248, 0.1);
+}
+.btn-function {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+}
+.btn-equals {
+    grid-row: span 2;
+    height: auto;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: white;
+    font-weight: 600;
+    font-size: 1.5rem;
+    border: none;
+}
+.btn-equals:hover {
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+.btn-zero {
+    grid-column: span 2;
+}
+/* Mobile Responsiveness */
+@media (max-width: 400px) {
+    .calculator {
+        width: 90vw;
+    }
+}
